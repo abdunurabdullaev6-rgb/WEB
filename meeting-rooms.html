@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Переговорные комнаты и залы — Коворкинг СРЕДА</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Навигация -->
+  <nav class="navbar navbar-expand-lg navbar-sreda sticky-top py-2">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="index.html">
+        <span class="navbar-brand-mark">С</span>
+        <span>СРЕДА</span>
+        <span class="badge rounded-pill badge-sage fs-6 fw-semibold d-none d-sm-inline-block">24/7</span>
+      </a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Открыть меню">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNavbar">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-1">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html">Главная</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="tariffs.html">Тарифы и места</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="meeting-rooms.html">Переговорные</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="residents.html">Резиденты</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="book-tour.html">Запись на тур</a>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              Локации
+            </a>
+            <ul class="dropdown-menu border-0 shadow-sm rounded-3">
+              <li><a class="dropdown-item py-2" href="tariffs.html#locations">Центр · Никитская, 24</a></li>
+              <li><a class="dropdown-item py-2" href="tariffs.html#locations">Кластер · Арт-завод «Рассвет»</a></li>
+              <li><a class="dropdown-item py-2" href="tariffs.html#locations">Хаб · м. Технопарк</a></li>
+            </ul>
+          </li>
+        </ul>
+        <div class="d-flex flex-column flex-lg-row gap-2 mt-2 mt-lg-0">
+          <button type="button" class="btn btn-sreda-outline btn-sm px-3 py-2" data-bs-toggle="modal" data-bs-target="#callbackModal">
+            <i class="bi bi-telephone me-1"></i>Звонок
+          </button>
+          <a href="book-tour.html" class="btn btn-sreda btn-sm px-3 py-2">
+            Тест-день бесплатно
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Заголовок -->
+  <header class="page-header">
+    <div class="container">
+      <nav aria-label="Хлебные крошки">
+        <ol class="breadcrumb mb-3 small">
+          <li class="breadcrumb-item"><a href="index.html" class="text-decoration-none text-secondary">Главная</a></li>
+          <li class="breadcrumb-item active text-dark fw-medium" aria-current="page">Переговорные</li>
+        </ol>
+      </nav>
+      <div class="row align-items-end g-4">
+        <div class="col-lg-8">
+          <span class="badge rounded-pill badge-terracotta px-3 py-2 mb-2">Доступно и для внешних гостей</span>
+          <h1 class="display-5 fw-bold mb-2">Переговорные комнаты и лекторий</h1>
+          <p class="lead text-secondary mb-0">
+            Пространства от 4 до 60 человек с 4K-экранами, системами видеоконференцсвязи и профессиональной звукоизоляцией. Бронь от 1 часа.
+          </p>
+        </div>
+        <div class="col-lg-4 text-lg-end">
+          <button type="button" class="btn btn-sreda btn-lg" data-bs-toggle="modal" data-bs-target="#roomBookingModal">
+            <i class="bi bi-calendar-plus me-2"></i>Забронировать комнату
+          </button>
+        </div>
+      </div>
+
+      <!-- Уведомление об отправке брони (чистый CSS :target без JS) -->
+      <div id="room-booked" class="alert alert-success border-0 shadow-sm rounded-4 mt-4 mb-0 css-target-alert" role="alert">
+        <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+          <div>
+            <i class="bi bi-check-circle-fill me-2"></i>
+            <strong>Заявка на бронь переговорной принята!</strong> Администратор подтвердит слот и пришлёт ссылку на оплату/пропуск в течение 10 минут.
+          </div>
+          <a href="meeting-rooms.html" class="btn btn-sm btn-outline-success">Скрыть</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Карточки переговорных комнат -->
+  <section class="section-py">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-12 col-md-6">
+          <div class="card card-sreda h-100">
+            <img src="images/focus-booth.jpg" class="card-img-top" alt="Мини-переговорная Капсула">
+            <div class="card-body p-4 d-flex flex-column">
+              <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center mb-2">
+                <div class="d-flex gap-2">
+                  <span class="badge rounded-pill badge-sage">До 4 человек</span>
+                  <span class="badge rounded-pill badge-sand">12 м²</span>
+                </div>
+                <span class="fw-bold text-success fs-5">1 500 ₽ / час</span>
+              </div>
+              <h2 class="h4 fw-bold">Переговорная «Модуль»</h2>
+              <p class="small text-secondary">
+                Компактная комната для собеседований, встреч 1-on-1 и онлайн-созвонов с командой. Панорамное стекло с матовой полосой приватности.
+              </p>
+              <div class="d-flex flex-wrap gap-2 mb-4">
+                <span class="badge bg-light text-dark border"><i class="bi bi-display me-1"></i>55" 4K экран</span>
+                <span class="badge bg-light text-dark border"><i class="bi bi-mic me-1"></i>Шумоизоляция 42 дБ</span>
+                <span class="badge bg-light text-dark border"><i class="bi bi-usb-plug me-1"></i>USB-C хаб</span>
+              </div>
+              <button type="button" class="btn btn-sreda-outline mt-auto" data-bs-toggle="modal" data-bs-target="#roomBookingModal">
+                Выбрать время
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-6">
+          <div class="card card-sreda h-100">
+            <img src="images/private-office.jpg" class="card-img-top" alt="Переговорная Бриз на 8 человек">
+            <div class="card-body p-4 d-flex flex-column">
+              <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center mb-2">
+                <div class="d-flex gap-2">
+                  <span class="badge rounded-pill badge-sage">До 8 человек</span>
+                  <span class="badge rounded-pill badge-sand">24 м²</span>
+                </div>
+                <span class="fw-bold text-success fs-5">2 400 ₽ / час</span>
+              </div>
+              <h2 class="h4 fw-bold">Переговорная «Бриз»</h2>
+              <p class="small text-secondary">
+                Светлая комната с дубовым столом, магнитно-маркерной стеной и камерой Logitech Rally для гибридных встреч с удалёнными сотрудниками.
+              </p>
+              <div class="d-flex flex-wrap gap-2 mb-4">
+                <span class="badge bg-light text-dark border"><i class="bi bi-camera-video me-1"></i>ВКС 4K</span>
+                <span class="badge bg-light text-dark border"><i class="bi bi-easel me-1"></i>Маркерная стена</span>
+                <span class="badge bg-light text-dark border"><i class="bi bi-cup-hot me-1"></i>Вода и кофе</span>
+              </div>
+              <button type="button" class="btn btn-sreda mt-auto" data-bs-toggle="modal" data-bs-target="#roomBookingModal">
+                Забронировать «Бриз»
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-6">
+          <div class="card card-sreda h-100">
+            <img src="images/hero-space.jpg" class="card-img-top" alt="Бордрум Север на 16 человек">
+            <div class="card-body p-4 d-flex flex-column">
+              <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center mb-2">
+                <div class="d-flex gap-2">
+                  <span class="badge rounded-pill badge-terracotta">До 16 человек</span>
+                  <span class="badge rounded-pill badge-sand">42 м²</span>
+                </div>
+                <span class="fw-bold text-success fs-5">3 900 ₽ / час</span>
+              </div>
+              <h2 class="h4 fw-bold">Бордрум «Север»</h2>
+              <p class="small text-secondary">
+                Представительский зал для советов директоров, клиентских презентаций и воркшопов. Акустические панели, климат-контроль, два флипчарта.
+              </p>
+              <div class="d-flex flex-wrap gap-2 mb-4">
+                <span class="badge bg-light text-dark border"><i class="bi bi-tv me-1"></i>75" панель</span>
+                <span class="badge bg-light text-dark border"><i class="bi bi-wifi me-1"></i>AirPlay / HDMI</span>
+                <span class="badge bg-light text-dark border"><i class="bi bi-cup-straw me-1"></i>Сервировка кофе-брейка</span>
+              </div>
+              <button type="button" class="btn btn-sreda mt-auto" data-bs-toggle="modal" data-bs-target="#roomBookingModal">
+                Забронировать «Север»
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-6">
+          <div class="card card-sreda h-100">
+            <img src="images/lounge-cafe.jpg" class="card-img-top" alt="Лекторий и ивент-холл Атриум">
+            <div class="card-body p-4 d-flex flex-column">
+              <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center mb-2">
+                <div class="d-flex gap-2">
+                  <span class="badge rounded-pill badge-terracotta">До 60 гостей</span>
+                  <span class="badge rounded-pill badge-sand">110 м²</span>
+                </div>
+                <span class="fw-bold text-success fs-5">8 500 ₽ / час</span>
+              </div>
+              <h2 class="h4 fw-bold">Лекторий «Атриум»</h2>
+              <p class="small text-secondary">
+                Трансформируемое пространство для митапов, хакатонов, лекций и корпоративных стратегических сессий. Включена работа звукотехника.
+              </p>
+              <div class="d-flex flex-wrap gap-2 mb-4">
+                <span class="badge bg-light text-dark border"><i class="bi bi-projector me-1"></i>Лазерный проектор</span>
+                <span class="badge bg-light text-dark border"><i class="bi bi-mic-fill me-1"></i>2 радиомикрофона</span>
+                <span class="badge bg-light text-dark border"><i class="bi bi-people me-1"></i>Рассадка театр/круг</span>
+              </div>
+              <button type="button" class="btn btn-sreda-outline mt-auto" data-bs-toggle="modal" data-bs-target="#roomBookingModal">
+                Запросить смету ивента
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Таблица пакетных предложений и оборудования -->
+  <section class="section-py bg-sand">
+    <div class="container">
+      <div class="row g-4 align-items-center">
+        <div class="col-lg-5">
+          <span class="badge rounded-pill bg-white text-dark px-3 py-2 mb-2">Пакеты часов</span>
+          <h2 class="display-6 fw-bold mb-3">Выгоднее на целый день или пакетом</h2>
+          <p class="text-secondary mb-4">
+            Для резидентов «СРЕДЫ» действует постоянная скидка 20% сверх включённых в тариф часов. Внешние гости могут забронировать пакет на 4 или 8 часов со скидкой.
+          </p>
+          <div class="d-flex flex-column gap-3">
+            <div class="d-flex align-items-start gap-3">
+              <div class="icon-box flex-shrink-0"><i class="bi bi-cup-hot"></i></div>
+              <div>
+                <div class="fw-bold">Кейтеринг и кофе-брейки</div>
+                <small class="text-secondary">Круассаны, фруктовые тарелки и фильтр-кофе в термосах доставим прямо к началу встречи — от 650 ₽ на гостя.</small>
+              </div>
+            </div>
+            <div class="d-flex align-items-start gap-3">
+              <div class="icon-box icon-box-terracotta flex-shrink-0"><i class="bi bi-person-badge"></i></div>
+              <div>
+                <div class="fw-bold">Встреча гостей на ресепшене</div>
+                <small class="text-secondary">Оформим разовые пропуска заранее по списку и проводим участников до переговорной.</small>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-7">
+          <div class="table-responsive table-sreda shadow-sm">
+            <table class="table table-hover mb-0">
+              <thead>
+                <tr>
+                  <th>Пространство</th>
+                  <th>Вместимость</th>
+                  <th>1 час</th>
+                  <th>4 часа (−10%)</th>
+                  <th>Полный день</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="fw-semibold">Модуль</td>
+                  <td>до 4 чел</td>
+                  <td>1 500 ₽</td>
+                  <td>5 400 ₽</td>
+                  <td>9 500 ₽</td>
+                </tr>
+                <tr>
+                  <td class="fw-semibold">Бриз</td>
+                  <td>до 8 чел</td>
+                  <td>2 400 ₽</td>
+                  <td>8 640 ₽</td>
+                  <td>15 200 ₽</td>
+                </tr>
+                <tr>
+                  <td class="fw-semibold">Север</td>
+                  <td>до 16 чел</td>
+                  <td>3 900 ₽</td>
+                  <td>14 040 ₽</td>
+                  <td>24 800 ₽</td>
+                </tr>
+                <tr>
+                  <td class="fw-semibold">Атриум</td>
+                  <td>до 60 чел</td>
+                  <td>8 500 ₽</td>
+                  <td>30 600 ₽</td>
+                  <td>54 000 ₽</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Подвал -->
+  <footer class="footer-sreda pt-5 pb-4">
+    <div class="container">
+      <div class="row g-4 pb-4">
+        <div class="col-lg-4">
+          <div class="d-flex align-items-center gap-2 mb-3">
+            <span class="navbar-brand-mark">С</span>
+            <span class="fs-5 fw-bold text-white">СРЕДА</span>
+          </div>
+          <p class="small mb-3">
+            Сеть современных коворкингов и гибких офисов для команд, фрилансеров и растущих компаний. Три пространства в шаговой доступности от метро.
+          </p>
+          <div class="d-flex gap-3 fs-5">
+            <a href="book-tour.html" aria-label="Telegram"><i class="bi bi-telegram"></i></a>
+            <a href="book-tour.html" aria-label="Почта"><i class="bi bi-envelope"></i></a>
+            <a href="residents.html" aria-label="Сообщество"><i class="bi bi-people"></i></a>
+          </div>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+          <h6 class="fw-bold mb-3">Навигация</h6>
+          <ul class="list-unstyled small d-flex flex-column gap-2">
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="tariffs.html">Тарифы и места</a></li>
+            <li><a href="meeting-rooms.html">Переговорные</a></li>
+            <li><a href="residents.html">Резиденты</a></li>
+            <li><a href="book-tour.html">Запись на тур</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-md-4 col-lg-3">
+          <h6 class="fw-bold mb-3">Форматы</h6>
+          <ul class="list-unstyled small d-flex flex-column gap-2">
+            <li><a href="tariffs.html#open-space">Дневной пропуск</a></li>
+            <li><a href="tariffs.html#fixed-desk">Закреплённый стол</a></li>
+            <li><a href="tariffs.html#offices">Приватный смарт-офис</a></li>
+            <li><a href="meeting-rooms.html">Аренда переговорных</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4 col-lg-3">
+          <h6 class="fw-bold mb-3">Контакты</h6>
+          <ul class="list-unstyled small d-flex flex-column gap-2">
+            <li><i class="bi bi-geo-alt me-2"></i>ул. Большая Никитская, 24</li>
+            <li><i class="bi bi-telephone me-2"></i>+7 (495) 012-34-56</li>
+            <li><i class="bi bi-envelope me-2"></i>hello@sreda-space.ru</li>
+            <li><i class="bi bi-clock me-2"></i>Ресепшен: 09:00–21:00 · Резидентам: 24/7</li>
+          </ul>
+        </div>
+      </div>
+      <hr class="footer-divider">
+      <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center small gap-2 pt-2">
+        <span>© 2026 Коворкинг «СРЕДА». Все права защищены.</span>
+        <span>Сделано на HTML5, CSS3 и Bootstrap 5</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Модальное окно бронирования переговорной -->
+  <div class="modal fade" id="roomBookingModal" tabindex="-1" aria-labelledby="roomBookingModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-4 border-0 shadow">
+        <div class="modal-header border-bottom-0 pb-0">
+          <h5 class="modal-title fw-bold" id="roomBookingModalLabel">Бронирование переговорной</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+        </div>
+        <form action="meeting-rooms.html#room-booked" method="get">
+          <div class="modal-body">
+            <div class="mb-3">
+              <label for="roomSelect" class="form-label small fw-semibold">Выберите комнату</label>
+              <select class="form-select" id="roomSelect" name="room" required>
+                <option value="module">«Модуль» (до 4 чел · 1 500 ₽/ч)</option>
+                <option value="breeze" selected>«Бриз» (до 8 чел · 2 400 ₽/ч)</option>
+                <option value="north">«Север» (до 16 чел · 3 900 ₽/ч)</option>
+                <option value="atrium">Лекторий «Атриум» (до 60 чел · 8 500 ₽/ч)</option>
+              </select>
+            </div>
+            <div class="row g-3 mb-3">
+              <div class="col-sm-6">
+                <label for="roomDate" class="form-label small fw-semibold">Дата</label>
+                <input type="date" class="form-control" id="roomDate" name="date" required>
+              </div>
+              <div class="col-sm-6">
+                <label for="roomDuration" class="form-label small fw-semibold">Длительность</label>
+                <select class="form-select" id="roomDuration" name="duration">
+                  <option value="1">1 час</option>
+                  <option value="2" selected>2 часа</option>
+                  <option value="4">4 часа (−10%)</option>
+                  <option value="8">Полный день</option>
+                </select>
+              </div>
+            </div>
+            <div class="mb-3">
+              <label for="roomContactName" class="form-label small fw-semibold">Контактное лицо</label>
+              <input type="text" class="form-control" id="roomContactName" name="contact" placeholder="Мария Соколова" required>
+            </div>
+            <div class="mb-2">
+              <label for="roomPhone" class="form-label small fw-semibold">Телефон или Telegram</label>
+              <input type="text" class="form-control" id="roomPhone" name="phone" placeholder="+7 (999) 000-00-00" required>
+            </div>
+          </div>
+          <div class="modal-footer border-top-0 pt-0">
+            <button type="button" class="btn btn-light" data-bs-dismiss="modal">Отмена</button>
+            <button type="submit" class="btn btn-sreda">Подтвердить заявку</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модальное окно обратного звонка -->
+  <div class="modal fade" id="callbackModal" tabindex="-1" aria-labelledby="callbackModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-4 border-0 shadow">
+        <div class="modal-header border-bottom-0 pb-0">
+          <h5 class="modal-title fw-bold" id="callbackModalLabel">Заказать обратный звонок</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+        </div>
+        <form action="book-tour.html#tour-success" method="get">
+          <div class="modal-body">
+            <p class="small text-secondary mb-3">Оставьте номер — комьюнити-менеджер перезвонит в течение 10 минут и подберёт удобное время для визита.</p>
+            <div class="mb-3">
+              <label for="cbName" class="form-label small fw-semibold">Ваше имя</label>
+              <input type="text" class="form-control" id="cbName" name="name" placeholder="Алексей" required>
+            </div>
+            <div class="mb-3">
+              <label for="cbPhone" class="form-label small fw-semibold">Телефон</label>
+              <input type="tel" class="form-control" id="cbPhone" name="phone" placeholder="+7 (999) 123-45-67" required>
+            </div>
+            <div class="mb-2">
+              <label for="cbFormat" class="form-label small fw-semibold">Что интересует?</label>
+              <select class="form-select" id="cbFormat" name="format">
+                <option value="open">Место в Open Space</option>
+                <option value="office">Приватный офис для команды</option>
+                <option value="room">Бронь переговорной</option>
+              </select>
+            </div>
+          </div>
+          <div class="modal-footer border-top-0 pt-0">
+            <button type="button" class="btn btn-light" data-bs-dismiss="modal">Отмена</button>
+            <button type="submit" class="btn btn-sreda">Жду звонка</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>

@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Запись на тур и тестовый день — Коворкинг СРЕДА</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Навигация -->
+  <nav class="navbar navbar-expand-lg navbar-sreda sticky-top py-2">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="index.html">
+        <span class="navbar-brand-mark">С</span>
+        <span>СРЕДА</span>
+        <span class="badge rounded-pill badge-sage fs-6 fw-semibold d-none d-sm-inline-block">24/7</span>
+      </a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Открыть меню">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNavbar">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-1">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html">Главная</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="tariffs.html">Тарифы и места</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="meeting-rooms.html">Переговорные</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="residents.html">Резиденты</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="book-tour.html">Запись на тур</a>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              Локации
+            </a>
+            <ul class="dropdown-menu border-0 shadow-sm rounded-3">
+              <li><a class="dropdown-item py-2" href="tariffs.html#locations">Центр · Никитская, 24</a></li>
+              <li><a class="dropdown-item py-2" href="tariffs.html#locations">Кластер · Арт-завод «Рассвет»</a></li>
+              <li><a class="dropdown-item py-2" href="tariffs.html#locations">Хаб · м. Технопарк</a></li>
+            </ul>
+          </li>
+        </ul>
+        <div class="d-flex flex-column flex-lg-row gap-2 mt-2 mt-lg-0">
+          <button type="button" class="btn btn-sreda-outline btn-sm px-3 py-2" data-bs-toggle="modal" data-bs-target="#callbackModal">
+            <i class="bi bi-telephone me-1"></i>Звонок
+          </button>
+          <a href="book-tour.html" class="btn btn-sreda btn-sm px-3 py-2">
+            Тест-день бесплатно
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Заголовок -->
+  <header class="page-header">
+    <div class="container">
+      <nav aria-label="Хлебные крошки">
+        <ol class="breadcrumb mb-3 small">
+          <li class="breadcrumb-item"><a href="index.html" class="text-decoration-none text-secondary">Главная</a></li>
+          <li class="breadcrumb-item active text-dark fw-medium" aria-current="page">Запись на тур</li>
+        </ol>
+      </nav>
+      <div class="row align-items-end g-4">
+        <div class="col-lg-8">
+          <span class="badge rounded-pill badge-terracotta px-3 py-2 mb-2">Бесплатный пробный день</span>
+          <h1 class="display-5 fw-bold mb-2">Запишитесь на экскурсию и тест-день</h1>
+          <p class="lead text-secondary mb-0">
+            Выберите удобную локацию и время. Мы встретим вас на ресепшене, покажем свободные офисы и оставим поработать до вечера за счёт «СРЕДЫ».
+          </p>
+        </div>
+      </div>
+
+      <!-- Подтверждение отправки формы (чистый CSS :target, без JavaScript) -->
+      <div id="tour-success" class="alert alert-success border-0 shadow-sm rounded-4 mt-4 mb-0 css-target-alert" role="alert">
+        <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+          <div>
+            <i class="bi bi-check-circle-fill me-2"></i>
+            <strong>Заявка отправлена!</strong> Мы закрепили за вами гостевой пропуск. Комьюнити-менеджер свяжется с вами в течение 10 минут для подтверждения времени.
+          </div>
+          <a href="book-tour.html" class="btn btn-sm btn-outline-success">Закрыть уведомление</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Форма записи и шаги визита -->
+  <section class="section-py">
+    <div class="container">
+      <div class="row g-4 g-lg-5 align-items-start">
+        <!-- Левая колонка: Форма -->
+        <div class="col-lg-7">
+          <div class="card card-sreda p-4 p-md-5">
+            <h2 class="h3 fw-bold mb-2">Анкета гостя</h2>
+            <p class="text-secondary small mb-4">Заполнение займёт меньше минуты. Поля со звёздочкой обязательны.</p>
+
+            <form action="book-tour.html#tour-success" method="get">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label for="guestName" class="form-label fw-semibold small">Имя и фамилия *</label>
+                  <input type="text" class="form-control" id="guestName" name="guestName" placeholder="Иван Петров" required>
+                </div>
+                <div class="col-md-6">
+                  <label for="guestPhone" class="form-label fw-semibold small">Телефон или Telegram *</label>
+                  <input type="tel" class="form-control" id="guestPhone" name="guestPhone" placeholder="+7 (999) 123-45-67" required>
+                </div>
+                <div class="col-md-6">
+                  <label for="guestEmail" class="form-label fw-semibold small">Рабочий E-mail *</label>
+                  <input type="email" class="form-control" id="guestEmail" name="guestEmail" placeholder="name@company.ru" required>
+                </div>
+                <div class="col-md-6">
+                  <label for="teamSize" class="form-label fw-semibold small">Размер команды</label>
+                  <select class="form-select" id="teamSize" name="teamSize">
+                    <option value="1">1 человек (для себя)</option>
+                    <option value="2-5">2–5 человек</option>
+                    <option value="6-12">6–12 человек</option>
+                    <option value="13+">Более 13 человек</option>
+                  </select>
+                </div>
+
+                <div class="col-md-6">
+                  <label for="tourLocation" class="form-label fw-semibold small">Локация *</label>
+                  <select class="form-select" id="tourLocation" name="tourLocation" required>
+                    <option value="nikitskaya">Центр · Большая Никитская, 24</option>
+                    <option value="rassvet">Кластер · Арт-завод «Рассвет»</option>
+                    <option value="technopark">Хаб · м. Технопарк</option>
+                  </select>
+                </div>
+                <div class="col-md-6">
+                  <label for="tourFormat" class="form-label fw-semibold small">Что интересно посмотреть?</label>
+                  <select class="form-select" id="tourFormat" name="tourFormat">
+                    <option value="test-day">Бесплатный тестовый день в Open Space</option>
+                    <option value="fix">Закреплённый стол (Фикс-место)</option>
+                    <option value="office">Приватный смарт-офис для команды</option>
+                    <option value="event">Переговорные и лекторий</option>
+                  </select>
+                </div>
+
+                <div class="col-md-6">
+                  <label for="tourDate" class="form-label fw-semibold small">Желаемая дата визита *</label>
+                  <input type="date" class="form-control" id="tourDate" name="tourDate" required>
+                </div>
+                <div class="col-md-6">
+                  <label for="tourTime" class="form-label fw-semibold small">Время начала экскурсии</label>
+                  <select class="form-select" id="tourTime" name="tourTime">
+                    <option value="10:00">10:00 — Утренний кофе</option>
+                    <option value="12:00">12:00 — Середина дня</option>
+                    <option value="15:00">15:00 — После обеда</option>
+                    <option value="18:00">18:00 — Вечерний просмотр</option>
+                  </select>
+                </div>
+
+                <div class="col-12">
+                  <label class="form-label fw-semibold small d-block">Дополнительные пожелания</label>
+                  <div class="d-flex flex-wrap gap-3">
+                    <div class="form-check">
+                      <input class="form-check-input" type="checkbox" value="parking" id="needParking" name="options">
+                      <label class="form-check-label small" for="needParking">Нужна парковка</label>
+                    </div>
+                    <div class="form-check">
+                      <input class="form-check-input" type="checkbox" value="pet" id="withPet" name="options">
+                      <label class="form-check-label small" for="withPet">Приду с питомцем</label>
+                    </div>
+                    <div class="form-check">
+                      <input class="form-check-input" type="checkbox" value="b2b" id="needContract" name="options">
+                      <label class="form-check-label small" for="needContract">Нужен договор с юрлицом</label>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-12">
+                  <label for="tourComment" class="form-label fw-semibold small">Комментарий</label>
+                  <textarea class="form-control" id="tourComment" name="comment" rows="3" placeholder="Например: интересует тихая зона для частых звонков или планировка офиса на 8 столов"></textarea>
+                </div>
+
+                <div class="col-12">
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" value="agree" id="agreePolicy" required>
+                    <label class="form-check-label small text-secondary" for="agreePolicy">
+                      Согласен на обработку контактных данных для оформления гостевого пропуска *
+                    </label>
+                  </div>
+                </div>
+
+                <div class="col-12 pt-2">
+                  <button type="submit" class="btn btn-sreda btn-lg w-100">
+                    Забронировать тур и тестовый день <i class="bi bi-arrow-right ms-2"></i>
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Правая колонка: Информация и этапы -->
+        <div class="col-lg-5">
+          <div class="card card-sreda p-4 mb-4 bg-sage border-0">
+            <h3 class="h5 fw-bold mb-3">Как проходит визит в «СРЕДУ»</h3>
+            <div class="d-flex flex-column gap-3">
+              <div class="d-flex gap-3 align-items-start">
+                <span class="badge rounded-pill bg-dark px-2 py-1 mt-1">01</span>
+                <div>
+                  <div class="fw-bold">Встреча и кофе (5 мин)</div>
+                  <small class="text-secondary">Администратор оформит пропуск, угостит капучино или фильтр-кофе.</small>
+                </div>
+              </div>
+              <div class="d-flex gap-3 align-items-start">
+                <span class="badge rounded-pill bg-dark px-2 py-1 mt-1">02</span>
+                <div>
+                  <div class="fw-bold">Тур по этажам (10 мин)</div>
+                  <small class="text-secondary">Покажем Open Space, тихие кабины, переговорные и доступные офисы.</small>
+                </div>
+              </div>
+              <div class="d-flex gap-3 align-items-start">
+                <span class="badge rounded-pill bg-dark px-2 py-1 mt-1">03</span>
+                <div>
+                  <div class="fw-bold">Тестовый день до 21:00</div>
+                  <small class="text-secondary">Оставайтесь работать за любым свободным столом — оцените Wi-Fi и атмосферу в деле.</small>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card card-sreda p-4 mb-4">
+            <h3 class="h5 fw-bold mb-3">Прямая связь с отделом резидентов</h3>
+            <ul class="list-unstyled small d-flex flex-column gap-2 mb-0">
+              <li><i class="bi bi-telephone text-success me-2"></i><strong>+7 (495) 012-34-56</strong> (ежедневно 09:00–21:00)</li>
+              <li><i class="bi bi-envelope text-success me-2"></i>hello@sreda-space.ru</li>
+              <li><i class="bi bi-geo-alt text-success me-2"></i>Никитская, 24 · Рассвет · Технопарк</li>
+            </ul>
+          </div>
+
+          <div class="accordion accordion-sreda" id="tourFaq">
+            <div class="accordion-item">
+              <h4 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#tourFaq1" aria-expanded="false" aria-controls="tourFaq1">
+                  Что взять с собой на первый визит?
+                </button>
+              </h4>
+              <div id="tourFaq1" class="accordion-collapse collapse" data-bs-parent="#tourFaq">
+                <div class="accordion-body small text-secondary">
+                  Только ноутбук и документ для оформления разового пропуска на ресепшене. Зарядки, переходники и вода уже есть на месте.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h4 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#tourFaq2" aria-expanded="false" aria-controls="tourFaq2">
+                  Можно ли прийти на экскурсию с коллегами?
+                </button>
+              </h4>
+              <div id="tourFaq2" class="accordion-collapse collapse" data-bs-parent="#tourFaq">
+                <div class="accordion-body small text-secondary">
+                  Да, просто укажите размер команды в анкете — мы подготовим пропуска для всей группы и забронируем переговорную для обсуждения.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Подвал -->
+  <footer class="footer-sreda pt-5 pb-4">
+    <div class="container">
+      <div class="row g-4 pb-4">
+        <div class="col-lg-4">
+          <div class="d-flex align-items-center gap-2 mb-3">
+            <span class="navbar-brand-mark">С</span>
+            <span class="fs-5 fw-bold text-white">СРЕДА</span>
+          </div>
+          <p class="small mb-3">
+            Сеть современных коворкингов и гибких офисов для команд, фрилансеров и растущих компаний. Три пространства в шаговой доступности от метро.
+          </p>
+          <div class="d-flex gap-3 fs-5">
+            <a href="book-tour.html" aria-label="Telegram"><i class="bi bi-telegram"></i></a>
+            <a href="book-tour.html" aria-label="Почта"><i class="bi bi-envelope"></i></a>
+            <a href="residents.html" aria-label="Сообщество"><i class="bi bi-people"></i></a>
+          </div>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+          <h6 class="fw-bold mb-3">Навигация</h6>
+          <ul class="list-unstyled small d-flex flex-column gap-2">
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="tariffs.html">Тарифы и места</a></li>
+            <li><a href="meeting-rooms.html">Переговорные</a></li>
+            <li><a href="residents.html">Резиденты</a></li>
+            <li><a href="book-tour.html">Запись на тур</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-md-4 col-lg-3">
+          <h6 class="fw-bold mb-3">Форматы</h6>
+          <ul class="list-unstyled small d-flex flex-column gap-2">
+            <li><a href="tariffs.html#open-space">Дневной пропуск</a></li>
+            <li><a href="tariffs.html#fixed-desk">Закреплённый стол</a></li>
+            <li><a href="tariffs.html#offices">Приватный смарт-офис</a></li>
+            <li><a href="meeting-rooms.html">Аренда переговорных</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4 col-lg-3">
+          <h6 class="fw-bold mb-3">Контакты</h6>
+          <ul class="list-unstyled small d-flex flex-column gap-2">
+            <li><i class="bi bi-geo-alt me-2"></i>ул. Большая Никитская, 24</li>
+            <li><i class="bi bi-telephone me-2"></i>+7 (495) 012-34-56</li>
+            <li><i class="bi bi-envelope me-2"></i>hello@sreda-space.ru</li>
+            <li><i class="bi bi-clock me-2"></i>Ресепшен: 09:00–21:00 · Резидентам: 24/7</li>
+          </ul>
+        </div>
+      </div>
+      <hr class="footer-divider">
+      <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center small gap-2 pt-2">
+        <span>© 2026 Коворкинг «СРЕДА». Все права защищены.</span>
+        <span>Сделано на HTML5, CSS3 и Bootstrap 5</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Модальное окно обратного звонка -->
+  <div class="modal fade" id="callbackModal" tabindex="-1" aria-labelledby="callbackModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-4 border-0 shadow">
+        <div class="modal-header border-bottom-0 pb-0">
+          <h5 class="modal-title fw-bold" id="callbackModalLabel">Заказать обратный звонок</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+        </div>
+        <form action="book-tour.html#tour-success" method="get">
+          <div class="modal-body">
+            <p class="small text-secondary mb-3">Оставьте номер — комьюнити-менеджер перезвонит в течение 10 минут и подберёт удобное время для визита.</p>
+            <div class="mb-3">
+              <label for="cbName" class="form-label small fw-semibold">Ваше имя</label>
+              <input type="text" class="form-control" id="cbName" name="name" placeholder="Алексей" required>
+            </div>
+            <div class="mb-3">
+              <label for="cbPhone" class="form-label small fw-semibold">Телефон</label>
+              <input type="tel" class="form-control" id="cbPhone" name="phone" placeholder="+7 (999) 123-45-67" required>
+            </div>
+            <div class="mb-2">
+              <label for="cbFormat" class="form-label small fw-semibold">Что интересует?</label>
+              <select class="form-select" id="cbFormat" name="format">
+                <option value="open">Место в Open Space</option>
+                <option value="office">Приватный офис для команды</option>
+                <option value="room">Бронь переговорной</option>
+              </select>
+            </div>
+          </div>
+          <div class="modal-footer border-top-0 pt-0">
+            <button type="button" class="btn btn-light" data-bs-dismiss="modal">Отмена</button>
+            <button type="submit" class="btn btn-sreda">Жду звонка</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>

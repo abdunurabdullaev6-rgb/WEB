@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>СРЕДА — Коворкинг и гибкие офисные пространства</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Навигация -->
+  <nav class="navbar navbar-expand-lg navbar-sreda sticky-top py-2">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="index.html">
+        <span class="navbar-brand-mark">С</span>
+        <span>СРЕДА</span>
+        <span class="badge rounded-pill badge-sage fs-6 fw-semibold d-none d-sm-inline-block">24/7</span>
+      </a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Открыть меню">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNavbar">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-1">
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="index.html">Главная</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="tariffs.html">Тарифы и места</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="meeting-rooms.html">Переговорные</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="residents.html">Резиденты</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="book-tour.html">Запись на тур</a>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              Локации
+            </a>
+            <ul class="dropdown-menu border-0 shadow-sm rounded-3">
+              <li><a class="dropdown-item py-2" href="tariffs.html#locations">Центр · Никитская, 24</a></li>
+              <li><a class="dropdown-item py-2" href="tariffs.html#locations">Кластер · Арт-завод «Рассвет»</a></li>
+              <li><a class="dropdown-item py-2" href="tariffs.html#locations">Хаб · м. Технопарк</a></li>
+            </ul>
+          </li>
+        </ul>
+        <div class="d-flex flex-column flex-lg-row gap-2 mt-2 mt-lg-0">
+          <button type="button" class="btn btn-sreda-outline btn-sm px-3 py-2" data-bs-toggle="modal" data-bs-target="#callbackModal">
+            <i class="bi bi-telephone me-1"></i>Звонок
+          </button>
+          <a href="book-tour.html" class="btn btn-sreda btn-sm px-3 py-2">
+            Тест-день бесплатно
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero-секция -->
+  <header class="hero-wrapper">
+    <div class="container">
+      <div class="row align-items-center g-4 g-lg-5">
+        <div class="col-lg-6 order-2 order-lg-1">
+          <div class="d-flex flex-wrap gap-2 mb-3">
+            <span class="badge rounded-pill badge-sage px-3 py-2">
+              <i class="bi bi-geo-alt me-1"></i>3 локации в городе
+            </span>
+            <span class="badge rounded-pill badge-terracotta px-3 py-2">
+              Свободно 14 мест сегодня
+            </span>
+          </div>
+          <h1 class="display-4 fw-bold mb-3">
+            Гибкие офисы и коворкинг, где хочется работать
+          </h1>
+          <p class="lead text-secondary mb-4">
+            Продуманная эргономика, тихие зоны фокуса, переговорные со студийным звуком и живое сообщество IT-команд, дизайнеров и предпринимателей. Заезжайте с ноутбуком — остальное уже готово.
+          </p>
+          <div class="d-flex flex-wrap gap-3 mb-4">
+            <a href="book-tour.html" class="btn btn-sreda btn-lg">
+              Записаться на тур <i class="bi bi-arrow-right ms-1"></i>
+            </a>
+            <a href="tariffs.html" class="btn btn-sreda-outline btn-lg">
+              Выбрать тариф
+            </a>
+          </div>
+          <div class="row g-3 pt-2 border-top">
+            <div class="col-4">
+              <div class="h4 fw-bold mb-0">4 200 м²</div>
+              <small class="text-secondary">рабочих пространств</small>
+            </div>
+            <div class="col-4">
+              <div class="h4 fw-bold mb-0">1 Гбит/с</div>
+              <small class="text-secondary">резервируемый Wi-Fi</small>
+            </div>
+            <div class="col-4">
+              <div class="h4 fw-bold mb-0">180+</div>
+              <small class="text-secondary">команд-резидентов</small>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6 order-1 order-lg-2">
+          <div class="hero-card-media">
+            <img src="images/hero-space.jpg" alt="Светлое пространство коворкинга СРЕДА">
+            <div class="hero-floating-badge d-flex flex-wrap align-items-center justify-content-between gap-2">
+              <div>
+                <div class="fw-bold">Первый пробный день — 0 ₽</div>
+                <small class="text-secondary">Спешелти-кофе, переговорная на 1 час и место в Open Space</small>
+              </div>
+              <span class="badge rounded-pill bg-success-subtle text-success px-3 py-2">Открыто 24/7</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Форматы пространств (Cards + Grid) -->
+  <section class="section-py bg-white border-top border-bottom">
+    <div class="container">
+      <div class="row align-items-end mb-4 g-3">
+        <div class="col-lg-7">
+          <span class="badge rounded-pill badge-sand mb-2 px-3 py-2">Форматы размещения</span>
+          <h2 class="display-6 fw-bold mb-0">Под любую задачу: от одного дня до офиса на 40 человек</h2>
+        </div>
+        <div class="col-lg-5 text-lg-end">
+          <a href="tariffs.html" class="btn btn-sreda-outline">Сравнить все тарифы</a>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="card card-sreda h-100">
+            <img src="images/open-space.jpg" class="card-img-top" alt="Open Space коворкинга">
+            <div class="card-body d-flex flex-column p-4">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="badge rounded-pill badge-sage">Гибкий вход</span>
+                <span class="fw-bold text-success">от 1 200 ₽ / день</span>
+              </div>
+              <h3 class="h5 fw-bold">Незакреплённый Open Space</h3>
+              <p class="text-secondary small flex-grow-1">
+                Выбирайте любой свободный стол у окна, в тихой зоне или у кофе-поинта. Доступ к скайп-будкам и принтеру уже включён.
+              </p>
+              <a href="tariffs.html#open-space" class="btn btn-sreda-outline w-100 mt-2">Подробнее о тарифе</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="card card-sreda h-100">
+            <img src="images/private-office.jpg" class="card-img-top" alt="Приватный смарт-офис">
+            <div class="card-body d-flex flex-column p-4">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="badge rounded-pill badge-terracotta">Хит для команд</span>
+                <span class="fw-bold text-success">от 85 000 ₽ / мес</span>
+              </div>
+              <h3 class="h5 fw-bold">Приватные смарт-офисы</h3>
+              <p class="text-secondary small flex-grow-1">
+                Изолированные стеклянные кабинеты с шумоизоляцией на 4–24 рабочих места, индивидуальным доступом и часами в переговорных.
+              </p>
+              <a href="tariffs.html#offices" class="btn btn-sreda w-100 mt-2">Подобрать офис</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-12 col-lg-4">
+          <div class="card card-sreda h-100">
+            <img src="images/focus-booth.jpg" class="card-img-top" alt="Переговорная комната и фокус-кабина">
+            <div class="card-body d-flex flex-column p-4">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="badge rounded-pill badge-sand">Почасовая бронь</span>
+                <span class="fw-bold text-success">от 1 500 ₽ / час</span>
+              </div>
+              <h3 class="h5 fw-bold">Переговорные и зал лекций</h3>
+              <p class="text-secondary small flex-grow-1">
+                9 переговорных комнат на 4–16 человек и модульный лекторий до 60 гостей с 4K-панелями, ВКС-камерами и флипчартами.
+              </p>
+              <a href="meeting-rooms.html" class="btn btn-sreda-outline w-100 mt-2">Смотреть комнаты</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Карусель интерьеров (Carousel) -->
+  <section class="section-py">
+    <div class="container">
+      <div class="row justify-content-between align-items-end mb-4 g-3">
+        <div class="col-lg-7">
+          <span class="badge rounded-pill badge-sage mb-2 px-3 py-2">Галерея пространства</span>
+          <h2 class="display-6 fw-bold mb-0">Загляните внутрь ещё до визита</h2>
+        </div>
+        <div class="col-lg-5 text-lg-end text-secondary">
+          Продуманный свет, акустика и зоны для отдыха без офисной суеты
+        </div>
+      </div>
+
+      <div id="spaceCarousel" class="carousel slide carousel-sreda" data-bs-ride="carousel">
+        <div class="carousel-indicators">
+          <button type="button" data-bs-target="#spaceCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Лаунж и кофе-бар"></button>
+          <button type="button" data-bs-target="#spaceCarousel" data-bs-slide-to="1" aria-label="Зона тихой работы"></button>
+          <button type="button" data-bs-target="#spaceCarousel" data-bs-slide-to="2" aria-label="Акустические будки"></button>
+          <button type="button" data-bs-target="#spaceCarousel" data-bs-slide-to="3" aria-label="Конференц-зал"></button>
+        </div>
+        <div class="carousel-inner">
+          <div class="carousel-item active">
+            <img src="images/lounge-cafe.jpg" class="d-block w-100" alt="Кофе-бар и лаунж коворкинга">
+            <div class="carousel-caption">
+              <span class="badge rounded-pill bg-light text-dark mb-2">Лаунж-зона · 1 этаж</span>
+              <h3 class="h4 fw-bold">Спешелти-кофе и нетворкинг-лаунж</h3>
+              <p class="mb-0 d-none d-sm-block">Мягкие кресла для неформальных встреч, свежеобжаренный кофе и кухня с полезными снэками.</p>
+            </div>
+          </div>
+          <div class="carousel-item">
+            <img src="images/open-space.jpg" class="d-block w-100" alt="Открытая рабочая зона">
+            <div class="carousel-caption">
+              <span class="badge rounded-pill bg-light text-dark mb-2">Тихий Open Space · 2 этаж</span>
+              <h3 class="h4 fw-bold">Эргономика на весь рабочий день</h3>
+              <p class="mb-0 d-none d-sm-block">Дубовые столы шириной 140 см, кресла с поддержкой поясницы и естественный свет без бликов.</p>
+            </div>
+          </div>
+          <div class="carousel-item">
+            <img src="images/focus-booth.jpg" class="d-block w-100" alt="Акустическая кабина для созвонов">
+            <div class="carousel-caption">
+              <span class="badge rounded-pill bg-light text-dark mb-2">Focus Pods · На каждом этаже</span>
+              <h3 class="h4 fw-bold">Звукоизолированные кабины для звонков</h3>
+              <p class="mb-0 d-none d-sm-block">12 одноместных и двухместных будок с вентиляцией и кольцевым светом для видеоконференций.</p>
+            </div>
+          </div>
+          <div class="carousel-item">
+            <img src="images/private-office.jpg" class="d-block w-100" alt="Большая переговорная комната">
+            <div class="carousel-caption">
+              <span class="badge rounded-pill bg-light text-dark mb-2">Переговорная «Север» · до 14 гостей</span>
+              <h3 class="h4 fw-bold">Переговоры и презентации без сбоев</h3>
+              <p class="mb-0 d-none d-sm-block">Акустические панели, беспроводное подключение к 75" экрану и маркерная стена.</p>
+            </div>
+          </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#spaceCarousel" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Предыдущий слайд</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#spaceCarousel" data-bs-slide="next">
+          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Следующий слайд</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Что включено в стоимость (Grid + Icons) -->
+  <section class="section-py bg-sand">
+    <div class="container">
+      <div class="text-center max-w-700 mx-auto mb-5">
+        <span class="badge rounded-pill bg-white text-dark mb-2 px-3 py-2">Всё по системе All-Inclusive</span>
+        <h2 class="display-6 fw-bold">Никаких скрытых счетов за коммуналку и клининг</h2>
+        <p class="text-secondary">Один прозрачный платёж покрывает всю офисную инфраструктуру и поддержку администратора.</p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-12 col-sm-6 col-lg-3">
+          <div class="card card-sreda h-100 p-4 border-0">
+            <div class="icon-box mb-3"><i class="bi bi-wifi"></i></div>
+            <h3 class="h5 fw-bold">Оптика 1 Гбит/с</h3>
+            <p class="text-secondary small mb-0">Два независимых интернет-провайдера и бесшовный Wi-Fi 6 по всем этажам.</p>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-3">
+          <div class="card card-sreda h-100 p-4 border-0">
+            <div class="icon-box icon-box-terracotta mb-3"><i class="bi bi-cup-hot"></i></div>
+            <h3 class="h5 fw-bold">Кофе-поинты и кухня</h3>
+            <p class="text-secondary small mb-0">Безлимитный зерновой кофе, листовой чай, фильтрованная вода и оборудованные кухни.</p>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-3">
+          <div class="card card-sreda h-100 p-4 border-0">
+            <div class="icon-box mb-3"><i class="bi bi-shield-check"></i></div>
+            <h3 class="h5 fw-bold">Доступ 24/7 по Face ID</h3>
+            <p class="text-secondary small mb-0">Приходите рано утром или работайте ночью — круглосуточная охрана и умный СКУД.</p>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-3">
+          <div class="card card-sreda h-100 p-4 border-0">
+            <div class="icon-box icon-box-terracotta mb-3"><i class="bi bi-printer"></i></div>
+            <h3 class="h5 fw-bold">Принт-зона и почта</h3>
+            <p class="text-secondary small mb-0">Цветная печать, сканер, шредер, приём курьерской корреспонденции и юридический адрес.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Сообщество и события (Preview of Residents) -->
+  <section class="section-py bg-white">
+    <div class="container">
+      <div class="row align-items-center g-4 g-lg-5">
+        <div class="col-lg-5">
+          <span class="badge rounded-pill badge-sage mb-2 px-3 py-2">Комьюнити</span>
+          <h2 class="display-6 fw-bold mb-3">Окружение сильных специалистов</h2>
+          <p class="text-secondary mb-4">
+            В «Среде» работают продуктовые команды, архитектурные бюро, аналитики и независимые эксперты. Каждую неделю мы проводим утренние завтраки, митапы и разборы кейсов.
+          </p>
+          <a href="residents.html" class="btn btn-sreda">Познакомиться с резидентами</a>
+        </div>
+        <div class="col-lg-7">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <div class="card card-sreda p-4 h-100">
+                <div class="d-flex align-items-center gap-3 mb-3">
+                  <div class="resident-logo bg-sage text-success">NK</div>
+                  <div>
+                    <div class="fw-bold">Nordic Code</div>
+                    <span class="badge rounded-pill badge-sand">IT / Разработка</span>
+                  </div>
+                </div>
+                <p class="small text-secondary mb-0">
+                  «Перевезли команду из 12 разработчиков за один день. Перестали тратить время на хозчасть и получили шикарные переговорки».
+                </p>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="card card-sreda p-4 h-100">
+                <div class="d-flex align-items-center gap-3 mb-3">
+                  <div class="resident-logo icon-box-terracotta">ФМ</div>
+                  <div>
+                    <div class="fw-bold">Форма и Место</div>
+                    <span class="badge rounded-pill badge-sand">Архитектура</span>
+                  </div>
+                </div>
+                <p class="small text-secondary mb-0">
+                  «Высокие потолки и много света — ключевой критерий для нашей студии. Плюс клиенты всегда в восторге от кофе-лаунжа».
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA баннер -->
+  <section class="py-5 bg-forest">
+    <div class="container py-3">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-8">
+          <h2 class="display-6 fw-bold mb-2">Приходите на бесплатный тестовый день</h2>
+          <p class="mb-0 text-white-50 fs-5">
+            Проведём 15-минутную экскурсию по этажам, угостим кофе и оставим вас поработать до вечера.
+          </p>
+        </div>
+        <div class="col-lg-4 text-lg-end">
+          <a href="book-tour.html" class="btn btn-terracotta btn-lg px-4">
+            Записаться на тур <i class="bi bi-calendar-check ms-2"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Подвал -->
+  <footer class="footer-sreda pt-5 pb-4">
+    <div class="container">
+      <div class="row g-4 pb-4">
+        <div class="col-lg-4">
+          <div class="d-flex align-items-center gap-2 mb-3">
+            <span class="navbar-brand-mark">С</span>
+            <span class="fs-5 fw-bold text-white">СРЕДА</span>
+          </div>
+          <p class="small mb-3">
+            Сеть современных коворкингов и гибких офисов для команд, фрилансеров и растущих компаний. Три пространства в шаговой доступности от метро.
+          </p>
+          <div class="d-flex gap-3 fs-5">
+            <a href="book-tour.html" aria-label="Telegram"><i class="bi bi-telegram"></i></a>
+            <a href="book-tour.html" aria-label="Почта"><i class="bi bi-envelope"></i></a>
+            <a href="residents.html" aria-label="Сообщество"><i class="bi bi-people"></i></a>
+          </div>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+          <h6 class="fw-bold mb-3">Навигация</h6>
+          <ul class="list-unstyled small d-flex flex-column gap-2">
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="tariffs.html">Тарифы и места</a></li>
+            <li><a href="meeting-rooms.html">Переговорные</a></li>
+            <li><a href="residents.html">Резиденты</a></li>
+            <li><a href="book-tour.html">Запись на тур</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-md-4 col-lg-3">
+          <h6 class="fw-bold mb-3">Форматы</h6>
+          <ul class="list-unstyled small d-flex flex-column gap-2">
+            <li><a href="tariffs.html#open-space">Дневной пропуск</a></li>
+            <li><a href="tariffs.html#fixed-desk">Закреплённый стол</a></li>
+            <li><a href="tariffs.html#offices">Приватный смарт-офис</a></li>
+            <li><a href="meeting-rooms.html">Аренда переговорных</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4 col-lg-3">
+          <h6 class="fw-bold mb-3">Контакты</h6>
+          <ul class="list-unstyled small d-flex flex-column gap-2">
+            <li><i class="bi bi-geo-alt me-2"></i>ул. Большая Никитская, 24</li>
+            <li><i class="bi bi-telephone me-2"></i>+7 (495) 012-34-56</li>
+            <li><i class="bi bi-envelope me-2"></i>hello@sreda-space.ru</li>
+            <li><i class="bi bi-clock me-2"></i>Ресепшен: 09:00–21:00 · Резидентам: 24/7</li>
+          </ul>
+        </div>
+      </div>
+      <hr class="footer-divider">
+      <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center small gap-2 pt-2">
+        <span>© 2026 Коворкинг «СРЕДА». Все права защищены.</span>
+        <span>Сделано на HTML5, CSS3 и Bootstrap 5</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Модальное окно обратного звонка (встроенный JS Bootstrap) -->
+  <div class="modal fade" id="callbackModal" tabindex="-1" aria-labelledby="callbackModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-4 border-0 shadow">
+        <div class="modal-header border-bottom-0 pb-0">
+          <h5 class="modal-title fw-bold" id="callbackModalLabel">Заказать обратный звонок</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+        </div>
+        <form action="book-tour.html#tour-success" method="get">
+          <div class="modal-body">
+            <p class="small text-secondary mb-3">Оставьте номер — комьюнити-менеджер перезвонит в течение 10 минут и подберёт удобное время для визита.</p>
+            <div class="mb-3">
+              <label for="cbName" class="form-label small fw-semibold">Ваше имя</label>
+              <input type="text" class="form-control" id="cbName" name="name" placeholder="Алексей" required>
+            </div>
+            <div class="mb-3">
+              <label for="cbPhone" class="form-label small fw-semibold">Телефон</label>
+              <input type="tel" class="form-control" id="cbPhone" name="phone" placeholder="+7 (999) 123-45-67" required>
+            </div>
+            <div class="mb-2">
+              <label for="cbFormat" class="form-label small fw-semibold">Что интересует?</label>
+              <select class="form-select" id="cbFormat" name="format">
+                <option value="open">Место в Open Space</option>
+                <option value="office">Приватный офис для команды</option>
+                <option value="room">Бронь переговорной</option>
+              </select>
+            </div>
+          </div>
+          <div class="modal-footer border-top-0 pt-0">
+            <button type="button" class="btn btn-light" data-bs-dismiss="modal">Отмена</button>
+            <button type="submit" class="btn btn-sreda">Жду звонка</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>
